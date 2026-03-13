@@ -1,21 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Project</title>
-    <link rel="stylesheet" href="./evaluation.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todo Project</title>
+  <link rel="stylesheet" href="./evaluation.css" />
 </head>
 <body>
-    <div id="app">
-        <div class="outer-container">
-            <div id="pending-tasks-container" class="task-container">
-            </div>
-            <div id="completed-tasks-container" class="task-container">
-            </div>
-        </div>
-    </div>
+  <div id="app">
+    <div class="page">
 
-    <script src="./evaluation.js" defer></script>
+      <div class="top-bar">
+        <form id="task-form" class="task-form">
+          <input
+            id="task-input"
+            class="task-input"
+            type="text"
+          />
+          <button id="submit-btn" class="submit-btn" type="submit">
+            submit
+          </button>
+        </form>
+      </div>
+
+      <div class="outer-container">
+        <section class="task-panel">
+          <h2 class="task-panel-title">Pending Tasks</h2>
+          <div id="pending-tasks-container" class="task-container">
+            <!-- View will render pending tasks here -->
+          </div>
+        </section>
+
+        <section class="task-panel">
+          <h2 class="task-panel-title">Completed Tasks</h2>
+          <div id="completed-tasks-container" class="task-container">
+            <!-- View will render completed tasks here -->
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="./evaluation.js" defer></script>
 </body>
 </html>

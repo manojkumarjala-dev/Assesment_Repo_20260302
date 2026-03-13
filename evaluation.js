@@ -4,8 +4,8 @@ const API = (() => {
   let completedTasks = [];
   let pendingTasks = [];
 
-  function getTasks() {
-    return fetch(`${baseURL}`)
+  function getTasks(limit = 10, skip = 0) {
+    return fetch(`${baseURL}?limit=${limit}&skip=${skip}`)
       .then((res) => res.json())
       .then((data) => {
         completedTasks = data.todos.filter((task) => task.completed);
@@ -160,25 +160,81 @@ const Model = (() => {
 })();
 
 const View = (() => {
-  function render(state) {
-    console.log("Rendering View with State:", {
-      pendingPosts: state.pendingPosts,
-      completedPosts: state.completedPosts,
-    });
+  function createButton(symbol, className) {
+    const button = document.createElement("button");
+    button.className = className;
+    button.textContent = symbol;
+    return button;
+  }
 
+  function createPendingTaskRow(post) {
+    const row = document.createElement("div");
+    row.className = "task-row pending-task-row";
+    row.dataset.id = post.id;
+
+    const taskText = document.createElement("span");
+    taskText.className = "task-text";
+    taskText.textContent = post.todo;
+
+    const actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    const editButton = createButton("\u270E", "edit-btn");
+    const deleteButton = createButton("\u2716", "delete-btn");
+    const moveButton = createButton("\u2192", "move-btn");
+
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+    actions.appendChild(moveButton);
+
+    row.appendChild(taskText);
+    row.appendChild(actions);
+
+    return row;
+  }
+
+  function createCompletedTaskRow(post) {
+    const row = document.createElement("div");
+    row.className = "task-row completed-task-row";
+    row.dataset.id = post.id;
+
+    const moveBackButton = createButton("\u2190", "move-back-btn");
+
+    const taskText = document.createElement("span");
+    taskText.className = "task-text";
+    taskText.textContent = post.todo;
+
+    const actions = document.createElement("div");
+    actions.className = "task-actions";
+
+    const editButton = createButton("\u270E", "edit-btn");
+    const deleteButton = createButton("\u2716", "delete-btn");
+
+    actions.appendChild(editButton);
+    actions.appendChild(deleteButton);
+
+    row.appendChild(moveBackButton);
+    row.appendChild(taskText);
+    row.appendChild(actions);
+
+    return row;
+  }
+
+  function render(state) {
     const pendingList = document.getElementById("pending-tasks-container");
     const completedList = document.getElementById("completed-tasks-container");
 
+    pendingList.replaceChildren();
+    completedList.replaceChildren();
+
     state.pendingPosts.forEach((post) => {
-      const li = document.createElement("li");
-      li.textContent = post.todo;
-      pendingList.appendChild(li);
+      const taskRow = createPendingTaskRow(post);
+      pendingList.appendChild(taskRow);
     });
 
     state.completedPosts.forEach((post) => {
-      const li = document.createElement("li");
-      li.textContent = post.todo;
-      completedList.appendChild(li);
+      const taskRow = createCompletedTaskRow(post);
+      completedList.appendChild(taskRow);
     });
   }
 
